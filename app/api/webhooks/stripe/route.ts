@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { stripe } from '../../../../lib/stripe';
+import { getServerStripe } from '../../../../lib/stripe';
 import { supabase } from '../../../../lib/supabaseClient';
 import { sendEmail, generateInvoiceEmail } from '../../../../lib/email';
 
@@ -8,6 +8,8 @@ const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 export async function POST(request: NextRequest) {
   const body = await request.text();
   const signature = request.headers.get('stripe-signature')!;
+
+  const stripe = getServerStripe();
 
   let event;
 

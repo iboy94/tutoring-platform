@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { stripe } from '../../../lib/stripe';
+import { getServerStripe } from '../../../lib/stripe';
 import { supabase } from '../../../lib/supabaseClient';
 import { sendEmail, generateCancellationEmail } from '../../../lib/email';
 
@@ -18,6 +18,8 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
+
+    const stripe = getServerStripe();
 
     // Get booking details
     const { data: booking, error: bookingError } = await supabase

@@ -1,12 +1,21 @@
 import Stripe from 'stripe';
 import { loadStripe } from '@stripe/stripe-js';
 
-// Server-side Stripe instance
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2025-07-30.basil',
-});
+let serverStripe: Stripe | null = null;
 
-// Client-side Stripe instance
+export function getServerStripe(): Stripe {
+	if (!serverStripe) {
+		const apiKey = process.env.STRIPE_SECRET_KEY;
+		if (!apiKey) {
+			throw new Error('STRIPE_SECRET_KEY is not set');
+		}
+		serverStripe = new Stripe(apiKey, {
+			apiVersion: '2025-07-30.basil',
+		});
+	}
+	return serverStripe;
+}
+
 export const getStripe = () => {
-  return loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
+	return loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 }; 

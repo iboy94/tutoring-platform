@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { stripe } from '../../../lib/stripe';
+import { getServerStripe } from '../../../lib/stripe';
 import { supabase } from '../../../lib/supabaseClient';
 
 export async function POST(request: NextRequest) {
@@ -23,6 +23,8 @@ export async function POST(request: NextRequest) {
     if (error || !booking) {
       return NextResponse.json({ error: 'Booking not found' }, { status: 404 });
     }
+
+    const stripe = getServerStripe();
 
     // Check if payment intent already exists
     if (booking.payment_intent_id) {
